@@ -1,10 +1,11 @@
 # Channels
 
-Each subdirectory holds the auto-update manifest for one environment:
+Each subdirectory holds the auto-update manifest for one published environment:
 
-- `development/latest.json`
 - `staging/latest.json`
 - `production/latest.json`
+
+Development builds are local-only and have no channel here.
 
 The file is written by the release tooling after the installer is attached to a GitHub Release. Its shape:
 
@@ -22,4 +23,4 @@ The file is written by the release tooling after the installer is attached to a 
 }
 ```
 
-The endpoint is baked into each Studio build, so a development build only reads `development/latest.json`, and so on.
+The endpoint is baked into each Studio build, so a staging build only reads `staging/latest.json`, and production reads `production/latest.json`.

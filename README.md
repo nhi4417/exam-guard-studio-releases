@@ -23,16 +23,17 @@ build and points to the installer attached to the versioned release.
 - `production` is the only channel that becomes `latest`.
 - Installers are built from the private repository with
   `npx nx run studio-desktop:publish --configuration=<channel>`.
-- Every installer has a matching `.sig` (Tauri updater signature). Never commit binaries to this
-  repository.
+- The Tauri updater signature for the installer is embedded in
+  `platforms.windows-x86_64.signature` of `latest.json`. Never commit binaries to this repository.
 - Do not edit `latest.json` by hand; the release script regenerates it.
 
 ## Release assets
 
 ```
-Exam Guard Studio - Development_<version>_x64-setup.exe
-Exam Guard Studio_<version>_x64-setup.exe
+ExamGuardStudio-Development_<version>_x64-setup.exe
+ExamGuardStudio_<version>_x64-setup.exe
 ```
 
-GitHub rewrites spaces in asset names, so always read the download URL from the release asset
-instead of constructing it from the local file name.
+Asset names are uploaded without spaces so GitHub cannot rewrite them; the local build keeps the
+product name. Always read the download URL from the release asset instead of constructing it from
+the local file name.
